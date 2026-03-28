@@ -1,0 +1,62 @@
+﻿﻿
+@page "/"
+
+<PageTitle>Home</PageTitle>
+<h1>Список людей</h1>
+<div class="container">
+
+
+<table>
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Имя</th>
+            <th>Возраст</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach(Person person in persons)
+        {
+            <tr>
+                <td>@person.Id</td>
+                <td>@person.Name</td>
+                <td>@person.Age</td>
+            </tr>
+        }
+        </tbody>
+</table>
+    <div class="column">
+        <div>
+            <div class="input">
+                <label for="name">ИMя</label>
+                <input type="text" id="name">
+            </div>
+            <div class="input">
+                <label for="description">Onиcaнne</label>
+                <input type="text" id="description">
+            </div>
+        </div>
+    </div>
+</div>
+@code{
+    private List<Person>? persons;
+    protected override void OnInitialized()
+    {
+        Person._count = 0;
+        persons = null;
+        persons = new List<Person>()
+        {
+            new Person(1, "Иван", 11),
+            new Person(2, "Cepreй", 7),
+            new Person(3, "Анастасия", 12),
+            new Person(4, "Петр", 45),
+            new Person(5, "Петр1", 47),
+            new Person(6, "Пидр", 77),
+            new Person(7, "Петр2", 66),
+            new Person(8, "Петр3", 88),
+            new Person(9, "Петр4", 90),
+            new Person(10, "Петр5", 88),
+            new Person(11, "Петр6", 13),
+        };
+    }
+}
